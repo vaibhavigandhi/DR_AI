@@ -1,14 +1,27 @@
 
 import os
 import streamlit as st
-from dotenv import load_dotenv
+import os
+import streamlit as st
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 from google import genai
 from google.genai import types
 
 # Load API key from .env
 load_dotenv()
 
-API_KEY = os.getenv("GEMINI_API_KEY")
+try:
+    GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+
 MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 
 # PAGE CONFIGURATION
