@@ -339,7 +339,7 @@ if submitted:
             "not probabilities or aptitude-test results."
         )
 
-        if not API_KEY or API_KEY == "PASTE_YOUR_NEW_API_KEY_HERE":
+        if not GEMINI_API_KEY or API_KEY == "PASTE_YOUR_NEW_API_KEY_HERE":
 
             st.error(
                 "Gemini API key not found. Please configure "
@@ -367,7 +367,7 @@ if submitted:
                     "AI is preparing your career report..."
                 ):
 
-                    client = genai.Client(api_key=API_KEY)
+                    client = genai.Client(api_key=GEMINI_API_KEY)
 
                     response = client.models.generate_content(
                         model=MODEL_NAME,
