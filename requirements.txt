@@ -1,8 +1,3 @@
 streamlit>=1.40.0
 google-genai>=1.0.0
-<<<<<<< HEAD
 python-dotenv>=1.0.0
-python-dotenv
-=======
-python-dotenv
->>>>>>> d709870a549029719fcc61a42cd96cb9e8c75ae7
